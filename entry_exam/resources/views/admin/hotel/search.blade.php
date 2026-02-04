@@ -13,11 +13,23 @@
         <h2 class="title">検索画面</h2>
         <hr>
         <div class="search-hotel-name">
-            <form action="{{ route('adminHotelSearchResult') }}" method="post">
+            <form action="{{ route('admin.hotel.search.result') }}" method="get">
                 @csrf
-                <input type="text" name="hotel_name" value="" placeholder="ホテル名">
-                <button type="submit">検索</button>
+                <input type="text" name="hotel_name" value="{{ old('hotel_name', $hotelName ?? '') }}" placeholder="ホテル名">
+                <select name="prefecture_id" class="selection">
+                    <option value="">-- 都道府県 --</option>
+                    @foreach ($prefectures as $prefecture)
+                        <option value="{{ $prefecture->prefecture_id }}"
+                            {{ old('prefecture_id', $prefectureId ?? '') == $prefecture->prefecture_id ? 'selected' : '' }}>
+                            {{ $prefecture->prefecture_name }}
+                        </option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn-search">検索</button>
             </form>
+            @error('hotel_name')
+                <span class="error-message">{{ $message }}</span>
+            @enderror
         </div>
         <hr>
     </div>

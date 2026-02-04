@@ -4,19 +4,26 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Collection;
 
 class Hotel extends Model
 {
     /**
-     * @var string Primary key
+     * The table associated with the model.
+     *
+     * @var string
      */
     protected $primaryKey = 'hotel_id';
 
     /**
-     * @var array Guarded fields
+     * The attributes that are mass assignable.
+     *
+     * @var array
      */
-    protected $guarded = ['hotel_id'];
+    protected $fillable = [
+        'hotel_name',
+        'prefecture_id',
+        'file_path',
+    ];
 
     /**
      * Relationship: Hotel belongs to a Prefecture
@@ -29,16 +36,13 @@ class Hotel extends Model
     }
 
     /**
-     * Search hotels by name (case-insensitive search)
-     *
-     * @param string $hotelName
-     * @return Collection
+     * Search hotels by name
      */
-    public static function getHotelListByName(string $hotelName): Collection
+    public static function getHotelListByName(string $hotelName)
     {
         return self::where('hotel_name', 'LIKE', '%' . $hotelName . '%')
             ->with('prefecture')
-            ->get();
+            ->paginate(20);
     }
 
     /**
@@ -46,16 +50,19 @@ class Hotel extends Model
      *
      * @param string|null $hotelName
      * @param int|null $prefectureId
-     * @return Collection
      */
-    public static function searchHotels(?string $hotelName = null, ?int $prefectureId = null): Collection
+    public static function searchHotels(?string $hotelName = null, ?int $prefectureId = null)
     {
-        return self::when($hotelName, function ($query) use ($hotelName) {
-            return $query->where('hotel_name', 'LIKE', '%' . $hotelName . '%');
-        })
-            ->when($prefectureId, function ($query) use ($prefectureId) {
-                return $query->where('prefecture_id', $prefectureId);
-            })
+        return self::when(
+            $hotelName,
+            fn($q) =>
+            $q->where('hotel_name', 'LIKE', "%{$hotelName}%")
+        )
+            ->when(
+                $prefectureId,
+                fn($q) =>
+                $q->where('prefecture_id', $prefectureId)
+            )
             ->with('prefecture')
             ->get();
     }

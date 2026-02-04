@@ -1,11 +1,48 @@
-h2.title {
-    font-size: 32px;
-    color: gray;
-    text-align: center;
-    padding: 10px 0 50px;
-    margin: 0;
-}
-p.description {
-    font-size: 16px;
-    text-align: center;
+.page-wrapper {
+    h2.title {
+        font-size: 32px;
+        margin: 0;
+        margin-bottom: 16px;
+    }
+    .alert{
+        margin-bottom: 0;
+        padding: 30px;
+        margin: 10px 100px 20px 320px;
+        border-radius: 20px;
+        background-color: #74bc81;
+    }
+    .top-hotel {
+        padding-left: 320px;
+    }
+    table.table-result {
+        border-left: 1px solid #000;
+        border-top: 1px solid #000;
+        table-layout: fixed;
+        background-color: #ffffff;
+        font-size: 13px;
+        .btn-edit {
+            padding: 7px;
+            background-color: #efefef;
+            color: #000;
+            border: 1px solid #767676;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    }
+    #shop_name {
+        min-width: 111px;
+        text-align: center;
+        width: 111px;
+    }
+
+    h3.search-result-title {
+        font-size: 24px;
+        color: gray;
+        margin-bottom: 10px;
+    }
 }
